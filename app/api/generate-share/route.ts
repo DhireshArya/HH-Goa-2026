@@ -52,25 +52,30 @@ export async function POST(req: NextRequest) {
       jsonUrl = jsonBlobResult.url;
     } else {
       // Local development disk storage fallback
-      const generatedDir = path.join(process.cwd(), "public", "generated");
-      await fs.mkdir(generatedDir, { recursive: true });
+      try {
+        const generatedDir = path.join(process.cwd(), "public", "generated");
+        await fs.mkdir(generatedDir, { recursive: true });
 
-      const imageBuffer = Buffer.from(await imageFile.arrayBuffer());
-      const imagePath = path.join(generatedDir, `${sanitizedId}.png`);
-      await fs.writeFile(imagePath, imageBuffer);
+        const imageBuffer = Buffer.from(await imageFile.arrayBuffer());
+        const imagePath = path.join(generatedDir, `${sanitizedId}.png`);
+        await fs.writeFile(imagePath, imageBuffer);
 
-      imageUrl = `${appUrl}/generated/${sanitizedId}.png`;
+        imageUrl = `${appUrl}/generated/${sanitizedId}.png`;
 
-      const fullMetadata = {
-        ...rawMetadata,
-        builderId: sanitizedId,
-        imageUrl,
-        createdAt: new Date().toISOString()
-      };
+        const fullMetadata = {
+          ...rawMetadata,
+          builderId: sanitizedId,
+          imageUrl,
+          createdAt: new Date().toISOString()
+        };
 
-      const jsonPath = path.join(generatedDir, `${sanitizedId}.json`);
-      await fs.writeFile(jsonPath, JSON.stringify(fullMetadata, null, 2));
-      jsonUrl = `${appUrl}/generated/${sanitizedId}.json`;
+        const jsonPath = path.join(generatedDir, `${sanitizedId}.json`);
+        await fs.writeFile(jsonPath, JSON.stringify(fullMetadata, null, 2));
+        jsonUrl = `${appUrl}/generated/${sanitizedId}.json`;
+      } catch (fsErr) {
+        console.warn("Local disk write warning (read-only filesystem):", fsErr);
+        imageUrl = `${appUrl}/generated/${sanitizedId}.png`;
+      }
     }
 
     const publicUrl = `${appUrl}/builder/${sanitizedId}`;
