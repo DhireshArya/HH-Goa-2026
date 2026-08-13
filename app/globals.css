@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;600;700;800;900&family=Syne:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --goa-green: #0B4B2D;
+  --goa-dark-green: #072D1C;
+  --goa-deep-jungle: #041A10;
+  --goa-cream: #FAF6EE;
+  --goa-yellow: #FAD000;
+  --goa-pink: #FF007A;
+}
+
+body {
+  background-color: var(--goa-green);
+  color: var(--goa-cream);
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 20s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #072D1C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FAD000;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF007A;
+}
